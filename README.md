@@ -1,6 +1,69 @@
 # NOVIDADES 💫
 
-(em breve)
+
+## 📈 Sistema de XP e níveis
+- Jogadores agora possuem XP e nível.
+- É possível evoluir durante as partidas.
+- Ao subir de nível, o jogador recebe 3 opções aleatórias de upgrades.
+- Cada jogador pode escolher apenas 1 das 3 opções.
+- O XP também pode ser obtido através do resultado das rolagens do D20.
+
+## ⚔️ Builds e upgrades de atributos
+Agora cada jogador pode desenvolver sua própria build, escolhendo melhorias que influenciam diretamente seu desempenho nos combates.
+
+Os upgrades disponíveis são:
+
+| Upgrade | Melhoria | Raridade |
+|---|---|---|
+| 🍀 Sorte | +0.1 a +0.2 | Raro |
+| 💰 Bônus de moedas | +1 a +4 | Comum |
+| 🎲 Dano base | +1 a +4 | Comum |
+| ⚔️ Dano bônus | +1 a +3 | Raro |
+| 🏃 Agilidade | +1 a +4 | Comum |
+| 💥 Chance de crítico | +5% ou 10% | Muito raro |
+| 🔥 Multiplicador crítico | +0.3x a +0.6x | Raro |
+
+**Limites dos atributos:**
+- Sorte: máximo de 1.6x.
+- Multiplicador crítico: máximo de 3x.
+- Chance de crítico: máximo de 16 pontos de melhoria.
+
+Os upgrades possuem probabilidades diferentes de aparecer, e algumas opções só ficam disponíveis enquanto o jogador não atingir o limite daquele atributo.
+
+## 💥 Sistema de acertos críticos
+O combate recebeu um novo sistema de críticos!
+
+- Multiplicador inicial: 1.5x.
+- Multiplicador máximo: 3x.
+- Inicialmente, é necessário tirar 20 no D20 para conseguir um crítico.
+- Cada ponto de melhoria na chance de crítico reduz o resultado necessário em 1.
+- Cada melhoria representa um aumento de 5 pontos percentuais na chance de crítico quando o dado possui 20 lados.
+
+O sistema também considera o limite atual do D20, permitindo que o jogador tenha mais possibilidades de conseguir um crítico conforme sua build evolui.
+
+
+
+## ⚖️ Balanceamento dos atributos
+Alguns atributos foram ajustados para melhorar o equilíbrio das partidas.
+
+- Dano máximo inicial do dado de ataque: 7.
+- Multiplicador crítico inicial: 1.5x.
+- Sorte máxima reduzida para 1.6x.
+- Novos bônus de dano, moedas, agilidade e crítico.
+
+Essas mudanças ajudam a tornar a progressão mais interessante, evitando que determinados atributos fiquem fortes demais logo no início.
+
+
+
+## 📦 Executável do jogo
+O TerminalPVP agora também pode ser distribuído como executável!
+
+Foi utilizado o **PyInstaller** para gerar uma versão que permite jogar sem precisar instalar Python ou executar o código manualmente.
+
+Também foram realizados ajustes nos caminhos dos arquivos de áudio para garantir que os sons funcionem corretamente tanto durante a execução pelo Python quanto pelo executável.
+
+---
+
     
 
 
