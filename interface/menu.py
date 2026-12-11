@@ -16,6 +16,10 @@ def Tabelajogadores(jogadores:list[Jogador],jogatual:Jogador):
     tabela.add_column("[#0BC900]HP ❤️[/]",justify="center")
     tabela.add_column("[#FFF300]Moedas ✪ [/]",justify="left",width=9,style="#FFF300")
 
+    missaopainel = Panel(jogatual.missao.descricao, subtitle="[bold green on black]MISSÃO[/]",
+                         title=f"{jogatual.missao}", width=60) \
+        if jogatual.missao else Panel("SEM MISSÕES NO MOMENTO", style="red")
+
     for jog in jogadores :
         alerta = ""
         corhp = "[#0BC900]"
@@ -29,7 +33,7 @@ def Tabelajogadores(jogadores:list[Jogador],jogatual:Jogador):
             alerta = "[bold red]⚠️[/]"
         marcador = "[red]▻[/]" if jog == jogatual else ""
         tabela.add_row(f"{marcador}",f"{nomecor}{jog.nome}[/]{alerta}",f"{corhp}{jog.hp}[/]",f"{jog.moedas}")
-    print(tabela)
+    print(Columns([tabela,missaopainel]))
 
 
 def mostrar_acoes(jogatual:Jogador,turno):

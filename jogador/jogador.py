@@ -10,6 +10,13 @@ from equipamento import Equipamento
 from equipamento.armadura import Armadura
 from interface.funcoes import mostrar_mensagem
 from rich import print
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING :
+    from missao import Missao
+
+
+
 class Jogador :
     def __init__(self,nome,hp):
         # ========= ATRIBUTOS ========
@@ -27,6 +34,7 @@ class Jogador :
         self.XPMAX = 100 #original = 100
         self.level = 1 #original = 1
         self.inventario = []
+        self.missao:Missao = None
 
         # ========= SLOTS ========
         self.arma:Equipamento = None
@@ -41,7 +49,7 @@ class Jogador :
             self.xp += valor
             if valor > 5 :
                 som.xpmine.play()
-                mostrar_mensagem(f"[bold]{self.nome}[/] Ganhou + {valor}XP", estilo="blue", titulo="XP",pausa=0.9)
+                mostrar_mensagem(f"[bold]{self.nome}[/] Ganhou + {valor}XP", estilo="blue", titulo="XP",pausa=1.2)
         while self.xp >= self.XPMAX :
             self.xp -= self.XPMAX
             self.level += 1
@@ -181,8 +189,17 @@ class Jogador :
     #============ INVENTÁRIO===========
     def adicionar_item_inventario(self,item) :
         mostrar_mensagem(mensagem=f"[bold]{item}[/] foi adicionado no inventário ▤ ",
-                         titulo="▤ INVENTÁRIO",pausa=1.5,largura=35)
+                         titulo="▤ INVENTÁRIO",pausa=1,largura=35)
         self.inventario.append(item)
+        if isinstance(item,Equipamento) :
+            from partida import Partida
+            print(Panel(f"Deseja equipar {item}",width=50))
+            print("[#2ECC71 on black][0] Sim[/]\n[red on black][1] Não[/]")
+            escolha = Partida.validar_opc([0,1],mensagem=f">") #sim ou não
+            if escolha == 0 :
+                self.equipar(item)
+            else :
+                return
 
     def inventariomenu(self):
         while True:
@@ -205,7 +222,7 @@ class Jogador :
         tabela.add_column("Dano", style="red")
         tabela.add_column("Agilidade", style="blue")
         tabela.add_column("defesa", style="steel_blue")
-        tabela.add_column("valor")
+        tabela.add_column("valor",style="#FFF300")
 
         for i, item in enumerate(self.inventario):
             tabela.add_row(
@@ -218,16 +235,31 @@ class Jogador :
             )
         tabela.add_row("[red]-1[/]", "[red]↩️ Voltar[/]", "", "", "")
         print(tabela)
-        arma = self.arma if self.arma else "Vazio"
-        anel = self.anel if self.anel else "Vazio"
-        armadura = self.armadura if self.armadura else "Vazio"
-        texto = f"Arma : {arma}"
-        texto += f"\nAnel : {anel}"
-        texto += f"\nArmadura: {armadura}"
-        painel = Panel(title="EQUIPADOS⚔️",
-                       renderable=texto, width=60)
-        print(painel)
+        print("-="*30)
+        print(self.mostrar_equipados())
 
+    def mostrar_equipados(self):
+        equipados = []
+        equipados.append(self.arma) if self.arma else "Vazio"
+        equipados.append(self.anel)if self.anel else "Vazio"
+        equipados.append(self.armadura) if self.armadura else "Vazio"
+        tabela = Table(title= "[bold]EQUIPADOS⚔️[/]")
+        tabela.add_column("Nome")
+        tabela.add_column("Dano", style="red")
+        tabela.add_column("Agilidade", style="blue")
+        tabela.add_column("defesa", style="steel_blue")
+        tabela.add_column("valor",style="#FFF300")
+        for equip in equipados :
+            tabela.add_row(
+
+                str(equip),
+                str(equip.dano if equip.dano > 0 else " _ "),
+                str(equip.agilidade if equip.agilidade > 0 else " _ "),
+                str(equip.defesa if equip.defesa > 0 else " _ "),
+                str(equip.valor)
+            )
+
+        return tabela
     def escolherequip(self):
         if not self.inventario:
             return
@@ -244,7 +276,6 @@ class Jogador :
         texto = ""
         if item not in self.inventario :
             mostrar_mensagem(f"{item} Não está no inventário",titulo=":/",estilo="red")
-            sleep(1)
             return
         if item.tipo == 'arma' :
             if self.arma :
@@ -253,7 +284,6 @@ class Jogador :
         elif item.tipo == "anel" :
             if self.anel :
                 texto = f"↓ Desequipando {self.anel}\n"
-                sleep(0.5)
             self.anel = item
 
         elif item.tipo == "armadura":
@@ -262,4 +292,4 @@ class Jogador :
             self.armadura = item
         texto += f"[bold]{self.nome}[/]↑ Equipou [bold]{item}[/]"
         som.equipar.play()
-        mostrar_mensagem(texto,titulo="▤ Inventário",pausa=1.3,largura=50)
+        mostrar_mensagem(texto,titulo="▤ Inventário",pausa=1.2,largura=50)

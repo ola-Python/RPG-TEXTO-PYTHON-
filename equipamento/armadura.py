@@ -16,7 +16,7 @@ class Armadura(Equipamento) :
         self.defesa = defesa
 
     def __str__(self):
-        return f"{Armadura.cores_raridade[self.raridade]}{self.nome}({self.durabilidade}/{self.durabilidademax})"
+        return f"{Armadura.cores_raridade[self.raridade]}{self.nome}({self.durabilidade}/{self.durabilidademax})[/]"
 
     def absorverDano(self,dano,jog):
         dano_absorvido = min(dano,self.defesa)
@@ -78,6 +78,7 @@ class Armadura(Equipamento) :
         if defesamax < defesamin:
             defesamax = defesamin
 
+        nome = str
         match raridade :
             case "comum" :
                 nomes = ["armadura de couro","armadura enferrujada","Armadura de Ferro Velho",

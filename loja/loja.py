@@ -10,6 +10,9 @@ from time import sleep
 from rich import print
 from rich.table import Table
 import som
+from partida import Partida
+
+
 class Loja:
     def __init__(self):
         self.estoque: list[Equipamento] = []
@@ -106,18 +109,19 @@ class Loja:
             mostrar_mensagem(mensagem="[red]Nenhum equipamento disponível na loja![/]",
                              titulo="[#FFF300] ▣ LOJA ▣ [/]",pausa=0)
         print("-="*30)
-        texto = f"[#2ECC71][-3] ✚ Comprar +1 slot[/] [#FFF300]({self.preco_slot} moedas)[/]"
-        texto += f"\n[#3498DB][-2] ✨ Atualizar loja[/] [#FFF300](5 moedas)[/]"
+        texto = f"[#FFF300]Suas [bold]moedas ✪ : {jog.moedas}[/][/]"
+        texto += "\n[#FFF300][-4] ✪ Vender itens ✪ [/]"
+        texto += f"\n[#2ECC71][-3] ✚ Comprar +1 slot[/] [#FFF300]({self.preco_slot} moedas)[/]"
+        texto += f"\n[#3498DB][-2]  Atualizar loja[/] [#FFF300](5 moedas)[/]"
         texto += f"\n[red][-1] ↩️ Voltar[/]"
-        texto +=f"\n[#FFF300]Suas [bold]moedas ✪ : {jog.moedas}[/][/]"
-        painel = Panel(texto,title="suas ações :",width=60)
-        print(painel)
+        painel = Panel(texto,title="suas ações :",width=45)
+        print(Columns([painel,jog.mostrar_equipados()]))
 
     def compra(self, jog: Jogador):
         while True :
             try :
                 indice = int(input("sua opção : "))
-                if indice in (-3,-2,-1) : #comprar slot,att loja ou sair, é válido
+                if indice in (-4,-3,-2,-1) : #comprar slot,att loja ou sair, é válido
                     break #valor válido, pode continuar
 
                 if 0 <= indice < len(self.estoque) :
@@ -140,12 +144,46 @@ class Loja:
                 self.slot += 1
                 self.preco_slot += 1
                 self.novo_equip()
+
+        elif indice == -4 : #vender itens
+            self.vender(jog=jog)
         else :
             if self.tem_moeda(jog=jog,valor=self.estoque[indice].valor) :
                 som.compra.play()
+                self.estoque[indice].valor = self.estoque[indice].valor // 2 #vai pro inventário pela metáde do seu valor
+                if self.estoque[indice].valor <= 0 :
+                    self.estoque[indice].valor = 1
+
                 jog.adicionar_item_inventario(self.estoque[indice])
                 jog.ganharXp(self.estoque[indice].valor)
                 self.estoque.remove(self.estoque[indice])
+
         return True
+
+    def vender(self,jog:Jogador):
+        from partida import Partida
+        while True :
+            jog.mostrar_inventario()
+            if not jog.inventario :
+                return
+            indice = Partida.validar_opc(lista=jog.inventario,mensagem="Oque deseja vender? >")
+            if indice is None :
+                return
+            item = jog.inventario[indice]
+            if jog.arma is item :
+                jog.arma = None
+            if jog.anel is item :
+                jog.anel = None
+            if jog.armadura is item :
+                jog.armadura = None
+
+            som.moedas.play()
+            mostrar_mensagem(f"{item.nome} Foi vendido por {item.valor} moedas\n"
+                             f"moedas : {jog.moedas} -> {jog.moedas + item.valor} ",
+                             pausa=1, titulo="[#FFF300] ▣ LOJA ▣ [/]", estilo="#FFF300")
+            jog.moedas += item.valor
+
+            jog.inventario.remove(item)
+
 
 

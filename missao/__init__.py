@@ -1,0 +1,1 @@
+from .missao import Missao

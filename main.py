@@ -14,9 +14,10 @@ from interface.menu import mostrar_acoes,Tabelajogadores
 from interface.funcoes import mostrar_mensagem
 from eventos import EventoAleatorio
 import devtestes
+from missao import Missao
 #emojis que funcionam no terminal : ☠️⚔️✨⚙️⛏️⏲️⏰⏳⌛
 # ✏️⛲⛺♨️⛈️❄️⚠️❇️✅❌✪↩️↓↑♾️☯️✝️
-versao = "0.1.0"
+versao = "1.1"
 #================================ criar exe : ================================
 #python -m PyInstaller --clean --onefile --name TerminalPvP v0.1.0 --add-data "sound;sound" main.py
 #=============================================================================
@@ -24,6 +25,7 @@ versao = "0.1.0"
 
 texto =f"[red]TERMINAL RPG[/]  [green]v{versao}[/]"
 mostrar_mensagem(texto,titulo="TERMINAL RPG⚔️",pausa=2,largura=50)
+
 while True :
     try :
         qj = int (input ("Quantos jogadores teremos na partida?"))
@@ -37,6 +39,7 @@ while True :
 while True :
     try:
         hp = int(input("quanto de hp os jogadores terão? (padrão = 100)"))
+        #hp = 100 #para testes
         if hp <= 0 :
             continue
     except ValueError :
@@ -56,6 +59,7 @@ rodada = 1
 loja = Loja()
 mostrar_mensagem("Boa Partida!",som=som.menusom(),titulo=":)",pausa=1.5)
 som.comeco.play()
+
 while True :
     limpar_tela()
 
@@ -73,7 +77,7 @@ while True :
 
     #==================  IMPORTANTE ===========================
     #opc = Partida.validar_opc([0, 1, 2, 3, 4, 5], "Sua opção:")  #pra teste
-    opc = Partida.validar_opc([1, 2, 3, 4], "Sua opção:") # pra jogar e distribuir o jogo sem as funções de dev
+    opc = Partida.validar_opc([1, 2, 3, 4], "Sua opção:",saida=False) # pra jogar e distribuir o jogo sem as funções de dev
     #===========================================================
 
     if opc == 0 : #passa para o próximo jogador === ferramenta de teste ===
@@ -87,9 +91,12 @@ while True :
             if partida.fim_partida():
                 break
 
-            #após o ataque, chance de ganhar moeda e executar evento
+            #após o ataque, chance de ganhar moedas e executar evento
             Partida.ganhar_moeda(rodada=rodada, jog=jog)
             evento.executar()
+            Missao.chance_gerar(jog, turno, rodada)
+            if jog.missao :
+                jog.missao.recompensa(jog)
             jogatual = (jogatual + 1) % len(jogadores) #passou para o proximo jogador
 
             if jogatual == 0 : #verifica se passou de rodada

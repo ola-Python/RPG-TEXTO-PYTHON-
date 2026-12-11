@@ -59,7 +59,9 @@ levelup =pygame.mixer.Sound(PASTA_SONS/"level up.ogg")
 upgradesom =pygame.mixer.Sound(PASTA_SONS/"upgradesom.ogg")
 menuvoltarsom=pygame.mixer.Sound(PASTA_SONS/"menu voltar.ogg")
 selecionarPersonagem = pygame.mixer.Sound(PASTA_SONS/"selecionar personagem.ogg")
+missao_concluida = pygame.mixer.Sound(PASTA_SONS/"missao-concluida.ogg")
 comeco = pygame.mixer.Sound(PASTA_SONS/"comeco.ogg")
+
 def mortesom() :
     variacao = randint(1,4)
     if variacao == 1 :
@@ -91,7 +93,6 @@ def errou_ataque() :
             fail.play()
         elif variacao == 1:
             fail2.play()
-
 def dano_som(dano) :
     if dano <= 2 :
         varicao = randint(0,1)

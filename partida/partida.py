@@ -14,8 +14,14 @@ class Partida :
     def registrar_jogadores(cls,qj,hp):
         jogadores = []
         for i in range(qj):
-            nome = str (input (f"Nome do jogador {i+1}: ")).strip().title()
-            #nome = f"Jogador {i + 1}"
+            nome = ""
+            while len(nome) <=0:
+                nome = str (input (f"Nome do jogador {i+1}: ")).strip().title()
+                if len(nome) <= 0 :
+                    print("[red]O nome deve ter pelo menos 1 letra[/]")
+
+
+            #nome = f"Jogador {i + 1}" #para testes
             jogadores.append(Jogador(nome, hp))
             som.selecionarPersonagem.play()
         return jogadores
@@ -39,8 +45,7 @@ class Partida :
         moedamin = int(1 + jog.bonusMoedas * 0.70)
         moedamax = int(4 + rodada / 2) + jog.bonusMoedas
         moeda = random.randint(moedamin,moedamax)
-        chance = random.random()
-        if chance < 0.35 :
+        if jog.roletar_sorte(32) :
             som.moedas.play()
             mostrar_mensagem(f"{jog.nome} ganhou {moeda} moedas!",estilo="#FFF300",
                              pausa=1,titulo="RECOMPENSA")

@@ -11,7 +11,7 @@ from random import uniform
 
 class EventoAleatorio :
     def __init__(self,jogadores:list[Jogador],turno):
-        self.alvo = []
+        self.alvo:list[Jogador] = []
         self.jogadores = jogadores
         self.turno = turno
 
@@ -57,7 +57,7 @@ class EventoAleatorio :
             maxmoeda = int(self.turno*0.4)
             if maxmoeda <=0 :
                 maxmoeda = 1
-            moedas = randint(1,maxmoeda)
+            moedas = randint(1,maxmoeda + jogador.bonusMoedas)
             texto = f"{jogador.nome} foi escolhido!"
             if jogador.roletar_sorte(45) : #se tiver sorte
                 sommoeda = som.moedas
@@ -65,7 +65,7 @@ class EventoAleatorio :
                 texto += f"\n[#FFF300]moedas : {jogador.moedas} -> "
                 jogador.moedas += moedas
                 texto += f"{jogador.moedas}[/] "
-            else : #azar perder moeda
+            else : #azar perder moedas
                 maxmoeda = int(self.turno * 0.2)
                 sommoeda = som.roubado
                 if maxmoeda <= 0:
@@ -118,7 +118,7 @@ class EventoAleatorio :
             mostrar_mensagem("[#FFF300 bold]ROLETANDO. . .[/]",titulo="[#0EEE7E]$$$[/] [#FFF300 bold]CASSINO [#0EEE7E]$$$[/][/]",pausa=2.5,largura=60)
             roubo = None
             if jogador.roletar_sorte(35) : #=====  GANHOU  =====
-                recompensa = int(aposta * multi)
+                recompensa = int(aposta * multi) + jogador.bonusMoedas
                 texto = f"✨ Você [#FFF300 bold]ganhou {recompensa} moedas!✨"
                 texto += f"\nMoedas : {jogador.moedas} -> {jogador.moedas + recompensa}[/]"
                 jogador.moedas += recompensa

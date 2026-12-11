@@ -55,11 +55,12 @@ class Combate :
         if not self.escolher_alvo() :
             return
         d20 = self.jog.d20()
+        danotot = 0
         agitot = self.jog.agilidadetot(d20)
         if agitot > 10 :
             d10 = self.jog.d10()
             danotot = self.jog.danotot(d10,d20)
-            self.alvo.receber_dano(danotot,combate=True)
+            danotot = self.alvo.receber_dano(danotot,combate=True)
 
         else :
             som.errou_ataque()
@@ -68,6 +69,13 @@ class Combate :
 
         # Ganhar xp após o ataque
         self.jog.ganharXp(d20)
+
+        # ============ VERIFICA AS MISSÕES APÓS O ATAQUE ======================
+
+        if self.jog.missao :
+            self.jog.missao.verificar(jog=self.jog, d20max=d20, dano=danotot)
+
+        # ===================================================================
 
         return True
 

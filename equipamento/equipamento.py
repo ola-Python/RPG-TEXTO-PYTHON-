@@ -1,5 +1,9 @@
 import random
 from random import choice,choices
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from jogador import Jogador
 class Equipamento :
     cores_raridade = {
         None: "[bold]",
@@ -173,6 +177,31 @@ class Equipamento :
             tipo=tipo,
             raridade=raridade
         )
+
+    @classmethod
+    def gerarEquipamentoAleatorio(cls,turno,jog:Jogador,):
+        chances = {
+            "comum": 70,
+            "raro": 32,
+            "épico": 9,
+            "lendário": 2,
+            "mítico": 0.92
+        }
+        raridade = "comum"
+        for nome, chance in chances.items():
+
+            if jog.roletar_sorte(chance):
+                raridade = nome
+            else:
+                break
+        from equipamento.armadura import Armadura
+        chance = random.randint(0, 2)
+        if chance == 0:
+            return cls.gerarArma(turno, raridade)
+        elif chance == 1:
+            return cls.gerarAnel(turno, raridade)
+        elif chance == 2:
+            return Armadura.gerarArmadura(turno, raridade)
 
 
 
