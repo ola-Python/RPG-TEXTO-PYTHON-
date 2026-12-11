@@ -1,9 +1,7 @@
 # NOVIDADES 💫
 
-
 ## v1.1 — Missões 📜
 
-### ✨ Novidades
 - **Sistema de missões aleatórias**: chance de receber uma missão a cada turno (a sorte aumenta a chance).
   - *Acumular dano*: o progresso soma a cada ataque.
   - *Tirar X no dado de agilidade*: conta só o dado puro, sem bônus.
