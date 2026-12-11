@@ -163,6 +163,7 @@ class Loja:
     def vender(self,jog:Jogador):
         from partida import Partida
         while True :
+            limpar_tela()
             jog.mostrar_inventario()
             if not jog.inventario :
                 return

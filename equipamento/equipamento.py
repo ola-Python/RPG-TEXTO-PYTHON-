@@ -179,7 +179,7 @@ class Equipamento :
         )
 
     @classmethod
-    def gerarEquipamentoAleatorio(cls,turno,jog:Jogador,):
+    def gerarEquipamentoAleatorio(cls,turno,jog:"Jogador",):
         chances = {
             "comum": 70,
             "raro": 32,

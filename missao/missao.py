@@ -26,7 +26,7 @@ class Missao :
     def __str__(self):
         return f"{self.nome} ({self.progresso}/{self.objetivo})"
 
-    def verificar(self,jog:Jogador,dano=0,d20max=None):
+    def verificar(self,jog:"Jogador",dano=0,d20max=None):
         if jog.missao :
             if self.concluido :
                 return
@@ -39,7 +39,7 @@ class Missao :
             if self.progresso >= self.objetivo :
                 self.concluido = True
 
-    def recompensa(self,jog:Jogador):
+    def recompensa(self,jog:"Jogador"):
         if self.concluido :
             texto = f"{jog.nome} [#FFF300 bold]ganhou {self.moedas} moedas![/]"
             texto += f"\n[blue]+{self.xp} XP[/]"
@@ -56,7 +56,7 @@ class Missao :
             jog.missao = None #tira a missão do jogador
 
     @classmethod
-    def chance_gerar(cls,jog:Jogador,turno,rodada):
+    def chance_gerar(cls,jog:"Jogador",turno,rodada):
         if jog.missao : # se o jogador tiver missão vai sair do método
             return
         if jog.roletar_sorte(30) : # 30% ou mais dependendo da sorte do jogador
@@ -65,7 +65,7 @@ class Missao :
             return
 
     @classmethod
-    def gerar_missao(cls,jog:Jogador,turno,rodada):
+    def gerar_missao(cls,jog:"Jogador",turno,rodada):
 
         chance = {
             "dano":30,

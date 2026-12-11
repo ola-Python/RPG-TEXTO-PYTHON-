@@ -19,7 +19,7 @@ from missao import Missao
 # ✏️⛲⛺♨️⛈️❄️⚠️❇️✅❌✪↩️↓↑♾️☯️✝️
 versao = "1.1"
 #================================ criar exe : ================================
-#python -m PyInstaller --clean --onefile --name TerminalPvP v0.1.0 --add-data "sound;sound" main.py
+#python -m PyInstaller --clean --onefile --name "TerminalPvP-v1.1" --add-data "sound;sound" main.py
 #=============================================================================
 
 
@@ -80,9 +80,9 @@ while True :
     opc = Partida.validar_opc([1, 2, 3, 4], "Sua opção:",saida=False) # pra jogar e distribuir o jogo sem as funções de dev
     #===========================================================
 
-    if opc == 0 : #passa para o próximo jogador === ferramenta de teste ===
-        jogatual = (jogatual + 1) % len(jogadores)
-        turno += 1
+   # if opc == 0 : #passa para o próximo jogador === ferramenta de teste ===
+    #    jogatual = (jogatual + 1) % len(jogadores)
+     #   turno += 1
     if opc == 1 :
         som.atacar.play()
         combate = Combate(jog=jogadores[jogatual],jogadores=jogadores,indice=jogatual)

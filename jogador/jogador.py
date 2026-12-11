@@ -8,7 +8,7 @@ from rich.table import Table
 import som
 from equipamento import Equipamento
 from equipamento.armadura import Armadura
-from interface.funcoes import mostrar_mensagem
+from interface.funcoes import mostrar_mensagem, limpar_tela
 from rich import print
 from typing import TYPE_CHECKING
 
@@ -210,6 +210,7 @@ class Jogador :
                 break
 
     def mostrar_inventario(self):
+        limpar_tela()
         som.inventario.play()
         if not self.inventario:
             mostrar_mensagem(mensagem="Inventário vazio", titulo="▤ Inventário",
